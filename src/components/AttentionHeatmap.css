@@ -1,0 +1,92 @@
+.attention-heatmap-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: relative;
+}
+
+.heatmap-empty {
+  color: var(--text-muted);
+  font-style: italic;
+  padding: 16px;
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 8px;
+}
+
+.heatmap-legend {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  align-self: flex-end;
+}
+
+.gradient-bar {
+  width: 100px;
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(to right, rgba(0, 217, 255, 0.05), rgba(0, 217, 255, 1));
+}
+
+.heatmap-tokens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  line-height: 2.2;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.95rem;
+  background-color: var(--bg-primary);
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+
+.token-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.attention-token {
+  padding: 4px 6px;
+  border-radius: 4px;
+  transition: transform 0.1s, box-shadow 0.1s;
+  cursor: crosshair;
+  white-space: pre-wrap;
+}
+
+.attention-token:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+  z-index: 2;
+  position: relative;
+}
+
+.heatmap-tooltip {
+  position: absolute;
+  bottom: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border);
+  padding: 8px 16px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+  z-index: 10;
+  pointer-events: none;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.tooltip-token {
+  color: var(--text-primary);
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: bold;
+}
+
+.tooltip-weight {
+  color: var(--accent-cyan);
+  font-size: 0.9rem;
+}
