@@ -19,7 +19,17 @@ export const Register = () => {
       setSuccess('Registration successful! Redirecting to login...');
       setTimeout(() => navigate('/login'), 2000);
     } catch (err) {
-      setError('Registration failed. Email might be in use.');
+      if (err.response && err.response.data && err.response.data.detail) {
+        let errorDetail = err.response.data.detail;
+        if (Array.isArray(errorDetail)) {
+          // Handle Pydantic validation errors (e.g. password min length)
+          setError(errorDetail.map(e => e.msg).join(', '));
+        } else {
+          setError(errorDetail);
+        }
+      } else {
+        setError('Registration failed. Server might be down or unreachable.');
+      }
     }
   };
 

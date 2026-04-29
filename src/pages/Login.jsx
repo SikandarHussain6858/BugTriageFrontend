@@ -17,7 +17,16 @@ export const Login = () => {
       await login(email, password);
       navigate('/dashboard');
     } catch (err) {
-      setError('Invalid credentials or server error.');
+      if (err.response && err.response.data && err.response.data.detail) {
+        let errorDetail = err.response.data.detail;
+        if (Array.isArray(errorDetail)) {
+          setError(errorDetail.map(e => e.msg).join(', '));
+        } else {
+          setError(errorDetail);
+        }
+      } else {
+        setError('Login failed. Server might be down or unreachable.');
+      }
     }
   };
 
