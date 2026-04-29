@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import client from '../api/client';
 import { useNavigate } from 'react-router-dom';
 import { BrainCircuit, ArrowLeft } from 'lucide-react';
+import { useToast } from '../context/ToastContext';
 import './NewTicket.css';
 
 export const NewTicket = () => {
@@ -9,6 +10,7 @@ export const NewTicket = () => {
   const [description, setDescription] = useState('');
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+  const { addToast } = useToast();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -25,11 +27,13 @@ export const NewTicket = () => {
       const res = await client.post('/tickets', payload);
       // Wait a moment so user can see AI loading state
       setTimeout(() => {
+        addToast(`Ticket assigned to ${res.data.predicted_component || 'team'} with ${res.data.confidence_score ? Math.round(res.data.confidence_score * 100) : 'high'}% confidence`, 'success');
         navigate(`/tickets/${res.data.id}`);
       }, 1500);
       
     } catch (err) {
       console.error(err);
+      addToast('Failed to submit ticket', 'error');
       setLoading(false);
     }
   };

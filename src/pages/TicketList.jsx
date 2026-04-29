@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import client from '../api/client';
 import { useNavigate } from 'react-router-dom';
 import { Plus, Search, Filter, ChevronLeft, ChevronRight } from 'lucide-react';
+import { SkeletonLoader } from '../components/SkeletonLoader';
 import './Tickets.css';
 
 export const PriorityBadge = ({ priority }) => {
@@ -79,7 +80,9 @@ export const TicketList = () => {
 
         <div className="ticket-list">
           {loading ? (
-            <div className="loading-state">Loading tickets...</div>
+            <div className="loading-state">
+              <SkeletonLoader type="row" count={5} />
+            </div>
           ) : filteredTickets.length === 0 ? (
             <div className="empty-state">No tickets found.</div>
           ) : (

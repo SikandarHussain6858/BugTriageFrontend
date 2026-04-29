@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import client from '../api/client';
 import { StatCard } from '../components/StatCard';
+import { SkeletonLoader } from '../components/SkeletonLoader';
 import { Ticket, AlertCircle, BrainCircuit, Clock } from 'lucide-react';
 import { PieChart, Pie, Cell, BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts';
 import './Dashboard.css';
@@ -73,7 +74,7 @@ export const Dashboard = () => {
       <div className="dashboard-container fade-in">
         <h1 className="page-title">Dashboard Overview</h1>
         <div className="stats-grid">
-          {[1, 2, 3, 4].map(i => <div key={i} className="skeleton-card glass-card"></div>)}
+          <SkeletonLoader type="card" count={4} />
         </div>
       </div>
     );

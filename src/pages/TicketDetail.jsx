@@ -5,6 +5,7 @@ import { ArrowLeft, BrainCircuit, Activity, Clock, CheckCircle2, Save } from 'lu
 import { PriorityBadge, StatusPill } from './TicketList';
 import { AttentionHeatmap } from '../components/AttentionHeatmap';
 import { CommentThread } from '../components/CommentThread';
+import { useToast } from '../context/ToastContext';
 import './TicketDetail.css';
 
 export const TicketDetail = () => {
@@ -17,7 +18,7 @@ export const TicketDetail = () => {
   const [status, setStatus] = useState('');
   const [assigneeId, setAssigneeId] = useState('');
   const [isSaving, setIsSaving] = useState(false);
-  const [toastMessage, setToastMessage] = useState('');
+  const { addToast } = useToast();
 
   useEffect(() => {
     const fetchTicket = async () => {
@@ -43,11 +44,9 @@ export const TicketDetail = () => {
       
       const res = await client.patch(`/tickets/${id}`, payload);
       setTicket({ ...ticket, ...res.data });
-      setToastMessage('Triage updated successfully!');
-      setTimeout(() => setToastMessage(''), 3000);
+      addToast('Triage updated successfully!', 'success');
     } catch (err) {
-      setToastMessage('Failed to update triage.');
-      setTimeout(() => setToastMessage(''), 3000);
+      addToast('Failed to update triage.', 'error');
     } finally {
       setIsSaving(false);
     }
@@ -182,13 +181,6 @@ export const TicketDetail = () => {
           </div>
         </div>
       </div>
-
-      {toastMessage && (
-        <div className="toast-notification">
-          <CheckCircle2 size={18} />
-          {toastMessage}
-        </div>
-      )}
     </div>
   );
 };

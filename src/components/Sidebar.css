@@ -106,3 +106,39 @@
 .logout-btn:hover {
   color: var(--accent-red);
 }
+
+@media (max-width: 768px) {
+  .sidebar {
+    width: 70px;
+  }
+  
+  .sidebar-header h2,
+  .nav-item span,
+  .user-info .email,
+  .logout-btn span {
+    display: none;
+  }
+  
+  .sidebar-header {
+    padding: 0;
+    justify-content: center;
+  }
+  
+  .nav-item {
+    padding: 10px;
+    justify-content: center;
+  }
+  
+  .user-info {
+    justify-content: center;
+  }
+  
+  .logout-btn {
+    justify-content: center;
+  }
+  
+  .sidebar-footer {
+    padding: 16px 0;
+    align-items: center;
+  }
+}

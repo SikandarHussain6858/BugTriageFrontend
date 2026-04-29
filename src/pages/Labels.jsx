@@ -1,15 +1,17 @@
 import React, { useEffect, useState, useContext } from 'react';
 import client from '../api/client';
 import { AuthContext } from '../context/AuthContext';
-import { Tag, CheckCircle2 } from 'lucide-react';
+import { useToast } from '../context/ToastContext';
+import { Tag } from 'lucide-react';
+import { SkeletonLoader } from '../components/SkeletonLoader';
 import './Labels.css';
 
 export const Labels = () => {
   const { user } = useContext(AuthContext);
+  const { addToast } = useToast();
   const [labels, setLabels] = useState([]);
   const [loading, setLoading] = useState(true);
   const [assigningId, setAssigningId] = useState(null);
-  const [toastMessage, setToastMessage] = useState('');
 
   useEffect(() => {
     const fetchLabels = async () => {
@@ -31,12 +33,10 @@ export const Labels = () => {
     setAssigningId(label.id);
     try {
       await client.post(`/users/${user.id}/labels`, { label_id: label.id });
-      setToastMessage(`Assigned expertise: ${label.name}`);
-      setTimeout(() => setToastMessage(''), 3000);
+      addToast(`Assigned expertise: ${label.name}`, 'success');
     } catch (err) {
       console.error(err);
-      setToastMessage('Failed to assign label. You might already have it.');
-      setTimeout(() => setToastMessage(''), 3000);
+      addToast('Failed to assign label. You might already have it.', 'error');
     } finally {
       setAssigningId(null);
     }
@@ -51,7 +51,7 @@ export const Labels = () => {
 
       <div className="labels-grid">
         {loading ? (
-          <div className="loading-state">Loading labels...</div>
+          <SkeletonLoader type="card" count={6} />
         ) : labels.length === 0 ? (
           <div className="empty-state">No labels found.</div>
         ) : (
@@ -75,13 +75,6 @@ export const Labels = () => {
           ))
         )}
       </div>
-
-      {toastMessage && (
-        <div className="toast-notification">
-          <CheckCircle2 size={18} />
-          {toastMessage}
-        </div>
-      )}
     </div>
   );
 };

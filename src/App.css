@@ -8,4 +8,12 @@
   margin-left: 260px; /* matches sidebar width */
   min-height: 100vh;
   background-color: var(--bg-primary);
+  width: calc(100% - 260px);
+}
+
+@media (max-width: 768px) {
+  .main-content {
+    margin-left: 70px;
+    width: calc(100% - 70px);
+  }
 }

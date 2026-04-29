@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import client from '../api/client';
 import { Users, Plus, Shield } from 'lucide-react';
+import { SkeletonLoader } from '../components/SkeletonLoader';
 import './Teams.css';
 
 export const Teams = () => {
@@ -57,7 +58,7 @@ export const Teams = () => {
 
       <div className="teams-grid">
         {loading ? (
-          <div className="loading-state">Loading teams...</div>
+          <SkeletonLoader type="card" count={3} />
         ) : teams.length === 0 ? (
           <div className="empty-state glass-card" style={{ gridColumn: '1 / -1' }}>
             <Users size={48} style={{ color: 'var(--text-muted)', marginBottom: '16px' }} />
