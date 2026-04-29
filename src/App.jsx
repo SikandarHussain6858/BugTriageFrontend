@@ -6,6 +6,8 @@ import { Sidebar } from './components/Sidebar';
 import { Login } from './pages/Login';
 import { Register } from './pages/Register';
 import { Dashboard } from './pages/Dashboard';
+import { TicketList } from './pages/TicketList';
+import { NewTicket } from './pages/NewTicket';
 import './App.css';
 
 const MainLayout = ({ children }) => (
@@ -27,6 +29,8 @@ function App() {
           
           <Route element={<ProtectedRoute />}>
             <Route path="/dashboard" element={<MainLayout><Dashboard /></MainLayout>} />
+            <Route path="/tickets" element={<MainLayout><TicketList /></MainLayout>} />
+            <Route path="/tickets/new" element={<MainLayout><NewTicket /></MainLayout>} />
             {/* Other routes will be added here */}
             <Route path="/" element={<Navigate to="/dashboard" replace />} />
           </Route>
