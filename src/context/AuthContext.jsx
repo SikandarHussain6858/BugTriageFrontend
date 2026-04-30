@@ -27,7 +27,7 @@ export const AuthProvider = ({ children }) => {
 
     const { access_token } = response.data;
     localStorage.setItem('access_token', access_token);
-    
+
     const payload = JSON.parse(atob(access_token.split('.')[1]));
     setUser({ id: payload.sub, email: payload.email });
   };
