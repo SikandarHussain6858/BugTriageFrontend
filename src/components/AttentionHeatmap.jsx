@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import  { useState } from 'react';
 import './AttentionHeatmap.css';
 
 export const AttentionHeatmap = ({ attentionData }) => {
@@ -10,9 +10,15 @@ export const AttentionHeatmap = ({ attentionData }) => {
 
   const { tokens, weights } = attentionData;
   
-  // Find max weight for normalization
-  const maxWeight = Math.max(...weights);
-  const minWeight = Math.min(...weights);
+  // Filter out <pad> tokens
+  const filteredTokens = tokens
+    .map((token, idx) => ({ token, weight: weights[idx], originalIdx: idx }))
+    .filter(item => item.token !== '<pad>');
+
+  // Find max weight for normalization (only from non-pad tokens)
+  const filteredWeights = filteredTokens.map(item => item.weight);
+  const maxWeight = Math.max(...filteredWeights);
+  const minWeight = Math.min(...filteredWeights);
 
   return (
     <div className="attention-heatmap-container">
@@ -21,19 +27,19 @@ export const AttentionHeatmap = ({ attentionData }) => {
         <div className="gradient-bar"></div>
         <span>High relevance</span>
       </div>
-      
+
       <div className="heatmap-tokens">
-        {tokens.map((token, idx) => {
-          const rawWeight = weights[idx];
+        {filteredTokens.map(({ token, weight, originalIdx }) => {
+          const rawWeight = weight;
           // Normalize weight to 0-1 range for opacity
           // If all weights are equal, set to 0.5. Otherwise normalize.
           const normalizedWeight = maxWeight === minWeight ? 0.5 : (rawWeight - minWeight) / (maxWeight - minWeight);
-          
+
           // Enhanced visual scaling: lower bound opacity so text is readable, upper bound is fully opaque cyan
           // Adjust background color based on weight
           const backgroundColor = `rgba(0, 217, 255, ${Math.max(0.05, normalizedWeight)})`;
           const textColor = normalizedWeight > 0.5 ? '#000' : 'var(--text-primary)';
-          
+
           // Clean up BPE tokens for display
           let displayToken = token;
           if (displayToken.startsWith('Ġ')) {
@@ -43,10 +49,10 @@ export const AttentionHeatmap = ({ attentionData }) => {
           }
 
           return (
-            <div 
-              key={idx} 
+            <div
+              key={originalIdx}
               className="token-wrapper"
-              onMouseEnter={() => setHoveredToken({ token: displayToken, weight: rawWeight, index: idx })}
+              onMouseEnter={() => setHoveredToken({ token: displayToken, weight: rawWeight, index: originalIdx })}
               onMouseLeave={() => setHoveredToken(null)}
             >
               <span 

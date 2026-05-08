@@ -241,3 +241,68 @@
   text-align: center;
   color: var(--text-muted);
 }
+
+.assignment-card {
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.assignment-state {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: var(--text-muted);
+}
+
+.assignment-user {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.assignment-user-email {
+  font-weight: 600;
+  color: var(--text-primary);
+  word-break: break-word;
+}
+
+.assignment-user-meta,
+.assignment-labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.assignment-pill,
+.assignment-label-badge,
+.assignment-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  border: 1px solid var(--border);
+}
+
+.assignment-pill {
+  background: rgba(0, 0, 0, 0.2);
+  color: var(--text-primary);
+}
+
+.assignment-label-badge {
+  background: rgba(0, 217, 255, 0.1);
+  color: var(--accent-cyan);
+  border-color: rgba(0, 217, 255, 0.2);
+}
+
+.assignment-badge.unassigned {
+  background: rgba(245, 158, 11, 0.12);
+  color: #f59e0b;
+  border-color: rgba(245, 158, 11, 0.25);
+}
+
+.assignment-empty,
+.assignment-note {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}

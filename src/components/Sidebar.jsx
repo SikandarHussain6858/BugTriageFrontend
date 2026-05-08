@@ -23,6 +23,10 @@ export const Sidebar = () => {
           <Ticket size={20} />
           <span>Tickets</span>
         </NavLink>
+        <NavLink to="/my-tickets" className={({ isActive }) => isActive ? 'nav-item active' : 'nav-item'}>
+          <Ticket size={20} />
+          <span>My Tickets</span>
+        </NavLink>
         <NavLink to="/teams" className={({ isActive }) => isActive ? 'nav-item active' : 'nav-item'}>
           <Users size={20} />
           <span>Teams</span>

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import  { useState } from 'react';
 import client from '../api/client';
 import { Send, User } from 'lucide-react';
 import './CommentThread.css';
@@ -14,7 +14,7 @@ export const CommentThread = ({ ticketId, initialComments = [] }) => {
     
     setIsSubmitting(true);
     try {
-      const res = await client.post(`/tickets/${ticketId}/comments`, { content: newComment });
+      const res = await client.post(`/tickets/${ticketId}/comments`, { text: newComment });
       setComments([...comments, res.data]);
       setNewComment('');
     } catch (err) {
@@ -39,10 +39,10 @@ export const CommentThread = ({ ticketId, initialComments = [] }) => {
               </div>
               <div className="comment-content">
                 <div className="comment-header">
-                  <span className="comment-author">User #{comment.author_id}</span>
+                  <span className="comment-author">User #{comment.user_id}</span>
                   <span className="comment-time">{new Date(comment.created_at).toLocaleString()}</span>
                 </div>
-                <div className="comment-text">{comment.content}</div>
+                <div className="comment-text">{comment.text}</div>
               </div>
             </div>
           ))

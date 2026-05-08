@@ -12,6 +12,7 @@ import { NewTicket } from './pages/NewTicket';
 import { TicketDetail } from './pages/TicketDetail';
 import { Teams } from './pages/Teams';
 import { Labels } from './pages/Labels';
+import { MyTickets } from './pages/MyTickets';
 import './App.css';
 
 const MainLayout = ({ children }) => (
@@ -36,6 +37,7 @@ function App() {
               <Route path="/dashboard" element={<MainLayout><Dashboard /></MainLayout>} />
               <Route path="/tickets" element={<MainLayout><TicketList /></MainLayout>} />
               <Route path="/tickets/new" element={<MainLayout><NewTicket /></MainLayout>} />
+                <Route path="/my-tickets" element={<MainLayout><MyTickets /></MainLayout>} />
               <Route path="/tickets/:id" element={<MainLayout><TicketDetail /></MainLayout>} />
               <Route path="/teams" element={<MainLayout><Teams /></MainLayout>} />
               <Route path="/labels" element={<MainLayout><Labels /></MainLayout>} />
