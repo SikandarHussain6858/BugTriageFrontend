@@ -1,16 +1,47 @@
-# React + Vite
+# Bug Triage Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React + Vite web dashboard for the [Automated Bug Report Triage System](https://github.com/SikandarHussain6858/Automated-Bug-Triage-System), enabling teams to submit bug reports, inspect ML/CodeBERT triage predictions, and manage tickets.
 
-Currently, two official plugins are available:
+**Live Demo:** https://bug-triage-frontend.vercel.app
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- **Authentication & Protected Routes:** Login and registration flows with context-based auth and route guards (`/login`, `/register`).
+- **Triage Dashboard:** Analytics and visualizations powered by Recharts (`/dashboard`).
+- **Ticket Management:** Create new bug reports (`/tickets/new`), browse all tickets (`/tickets`), view assigned tickets (`/my-tickets`), and inspect ticket details (`/tickets/:id`).
+- **Teams & Labels:** Organize engineering teams (`/teams`) and triage labels (`/labels`).
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the ESLint configuration
+- **Framework:** React 19, Vite 8
+- **Routing:** React Router DOM 7
+- **Data & Charts:** Axios, Recharts
+- **Icons:** Lucide React
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Environment Setup
+
+Copy `.env.example` to `.env` and point `VITE_API_BASE_URL` to your running backend API:
+
+```bash
+cp .env.example .env
+```
+
+```env
+VITE_API_BASE_URL=http://localhost:8000
+```
+
+## Quick Start
+
+```bash
+# Install dependencies
+npm install
+
+# Start development server
+npm run dev
+
+# Build for production
+npm run build
+
+# Run ESLint
+npm run lint
+```
